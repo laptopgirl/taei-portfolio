@@ -112,7 +112,7 @@ export default function Portfolio() {
                 </h1>
                 <p>웹 개발 과정과 그 과정에서 알게 된 것을 기록합니다.</p>
               </div>
-              <div className="terminal" aria-hidden="true"><span>&gt;</span><span>_</span></div>
+              <div className="code-mark" aria-hidden="true"><span>{"{"}</span><span>{"}"}</span></div>
             </section>
             <section className="home-section card-section" aria-labelledby="tech-stack">
               <h2 id="tech-stack">Tech Stack</h2>

@@ -96,14 +96,14 @@ button { cursor: pointer; }
 
 .english-name { color: var(--highlight); }
 .hero-copy p { margin-top: 20px; color: var(--muted); }
-.terminal {
+.code-mark {
   display: flex;
   align-items: center;
-  gap: .06em;
+  gap: .02em;
   font: 600 clamp(2.375rem, 13vw, 8rem) / 1 ui-monospace, monospace;
 }
 
-.terminal span:last-child { color: #aaa; transform: translateY(.1em); }
+.code-mark span:last-child { color: #aaa; }
 
 .home-section {
   margin-top: clamp(110px, 15vw, 224px);
