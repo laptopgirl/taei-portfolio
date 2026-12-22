@@ -108,6 +108,7 @@ button { cursor: pointer; }
 }
 
 .home-section h2 { font-size: clamp(1.375rem, 3.5vw, 2rem); }
+.card-section { max-width: 66rem; margin-inline: auto; }
 .section-heading {
   display: flex;
   align-items: center;

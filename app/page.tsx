@@ -114,7 +114,7 @@ export default function Portfolio() {
               </div>
               <div className="terminal" aria-hidden="true"><span>&gt;</span><span>_</span></div>
             </section>
-            <section className="home-section" aria-labelledby="tech-stack">
+            <section className="home-section card-section" aria-labelledby="tech-stack">
               <h2 id="tech-stack">Tech Stack</h2>
               <div className="stack-grid">
                 {stack.map(({ group, items }) => (
@@ -129,7 +129,7 @@ export default function Portfolio() {
                 ))}
               </div>
             </section>
-            <section className="home-section" aria-labelledby="featured-projects">
+            <section className="home-section card-section" aria-labelledby="featured-projects">
               <div className="section-heading">
                 <h2 id="featured-projects">Featured Projects</h2>
                 <button className="text-button" type="button" onClick={() => openPage("Projects")}>
