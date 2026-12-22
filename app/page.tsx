@@ -142,6 +142,19 @@ export default function Portfolio() {
                 <div className="project-slot">[대표 프로젝트 3]</div>
               </div>
             </section>
+            <section className="home-section contact" aria-labelledby="contact">
+              <h2 id="contact">Contact</h2>
+              <div className="contact-links">
+                <a href={"mailto:" + email}>
+                  <span className="round-icon"><LineIcon name="mail" /></span>
+                  <span>{email}</span>
+                </a>
+                <a href={github} target="_blank" rel="noopener noreferrer">
+                  <span className="round-icon github-icon"><GitHubIcon /></span>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </section>
           </>
         )}
         {page === "Experience" && (
@@ -181,19 +194,6 @@ export default function Portfolio() {
           </>
         )}
       </main>
-      <footer className="contact">
-        <strong>Contact</strong>
-        <div className="contact-links">
-          <a href={"mailto:" + email}>
-            <span className="round-icon"><LineIcon name="mail" /></span>
-            <span>{email}</span>
-          </a>
-          <a href={github} target="_blank" rel="noopener noreferrer">
-            <span className="round-icon github-icon"><GitHubIcon /></span>
-            <span>GitHub</span>
-          </a>
-        </div>
-      </footer>
     </div>
   );
 }
