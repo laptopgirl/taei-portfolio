@@ -239,6 +239,7 @@ button { cursor: pointer; }
   padding: clamp(24px, 6vw, 64px);
   background: #fff;
   color: #161616;
+  font-size: .875rem;
   box-shadow: 0 14px 40px #0008;
 }
 
@@ -268,7 +269,7 @@ button { cursor: pointer; }
 .resume-details dd span { margin-inline-start: 8px; color: #555; }
 .resume-rows { list-style: none; padding: 0; }
 .resume-rows li { padding: 8px 0; border-bottom: 1px solid #ddd; }
-.resume-note { color: #555; font-size: .875rem; }
+.resume-note { color: #555; font-size: .8125rem; }
 span.resume-note { display: inline-block; margin-inline-start: 6px; }
 
 .contact { padding-bottom: clamp(36px, 6vw, 72px); text-align: center; }

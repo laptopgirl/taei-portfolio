@@ -188,12 +188,16 @@ function Resume() {
           </div>
         </section>
         <section>
-          <h3>학력 사항</h3>
+          <h3>학력</h3>
           <ul className="resume-rows">
             <li>정화여자고등학교 졸업</li>
-            <li>한양대학교 정보시스템학과 재학</li>
-            <li>제2전공 데이터사이언스전공</li>
-            <li>제3전공 컴퓨터소프트웨어학부</li>
+            <li>
+              한양대학교 정보시스템학과 재학
+              <br />
+              제2전공 데이터사이언스전공
+              <br />
+              제3전공 컴퓨터소프트웨어학부
+            </li>
           </ul>
         </section>
         <section>
