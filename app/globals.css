@@ -164,6 +164,22 @@ button { cursor: pointer; }
 
 .project-cover svg { width: min(100%, 160px); height: auto; }
 .project-copy { padding: 18px; }
+.detailed-list .featured-card { min-height: clamp(216px, 25vw, 288px); }
+.detailed-list .project-cover svg { width: min(100%, 220px); }
+.detailed-list .project-copy { align-self: center; padding: clamp(20px, 4vw, 42px); }
+.detailed-list h2 { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+.project-details { margin-top: 16px; }
+.project-details summary {
+  display: inline-block;
+  padding-block: 6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-details summary::-webkit-details-marker { display: none; }
+.project-details .details-open, .project-details[open] .details-closed { display: none; }
+.project-details[open] .details-open { display: inline; }
+.project-details p { margin-top: 10px; color: var(--muted); }
 .experience-intro { margin-top: 14px; color: var(--muted); }
 
 .timeline {
@@ -235,8 +251,11 @@ button { cursor: pointer; }
 }
 
 .resume-photo {
+  display: block;
   width: clamp(64px, 15vw, 108px);
+  height: auto;
   aspect-ratio: 3 / 4;
+  object-fit: cover;
   border: 1px solid #aaa;
 }
 

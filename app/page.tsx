@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import resumeAvatar from "../public/resume-avatar.jpg";
 
 const menu = ["Home", "Experience", "Projects", "Resume"] as const;
 type Page = (typeof menu)[number];
@@ -9,9 +11,27 @@ const email = "yuna1863@gmail.com";
 const github = "https://github.com/laptopgirl";
 const education = "한양대학교 정보시스템학과 3학년";
 const featuredProjects = [
-  { name: "학기 시간표 관리", artwork: "timetable", stack: "React · TypeScript", description: "수업 시간과 강의실을 등록하고, 겹치는 수업을 주간 시간표에서 확인하는 웹 앱." },
-  { name: "스터디 플래너", artwork: "planner", stack: "React · TypeScript", description: "주간 공부 계획을 세우고, 끝낸 할 일을 체크하는 페이지." },
-  { name: "교내 공지 모아보기", artwork: "notices", stack: "Next.js · TypeScript", description: "학사 일정과 장학금 공지를 분류해서 보고, 관심 공지의 마감일을 확인하는 페이지." },
+  {
+    name: "학기 시간표 관리",
+    artwork: "timetable",
+    stack: "React · TypeScript",
+    description: "수업 시간과 강의실을 등록하고, 겹치는 수업을 주간 시간표에서 확인하는 웹 앱.",
+    details: "과목명, 요일, 시작·종료 시간, 강의실을 입력하면 주간 시간표에 표시합니다. 수업을 추가하거나 수정할 때 같은 요일에 시간이 겹치는 과목을 알려주는 구상입니다.",
+  },
+  {
+    name: "스터디 플래너",
+    artwork: "planner",
+    stack: "React · TypeScript",
+    description: "주간 공부 계획을 세우고, 끝낸 할 일을 체크하는 페이지.",
+    details: "과목별 공부 목표를 할 일로 나누고 마감일을 지정합니다. 이번 주에 끝낸 일과 다음 주로 넘길 일을 구분해 계획을 다시 짤 수 있도록 구상했습니다.",
+  },
+  {
+    name: "교내 공지 모아보기",
+    artwork: "notices",
+    stack: "Next.js · TypeScript",
+    description: "학사 일정과 장학금 공지를 분류해서 보고, 관심 공지의 마감일을 확인하는 페이지.",
+    details: "공지를 학사, 장학, 교내 활동으로 분류하고 마감일순으로 정렬합니다. 관심 있는 공지는 모아 두고, 신청할 때 원문 공지로 이동하는 흐름을 구상했습니다.",
+  },
 ] as const;
 
 function StackArtwork() {
@@ -118,18 +138,24 @@ function ProjectThumbnail({ artwork }: { artwork: (typeof featuredProjects)[numb
   );
 }
 
-function ProjectList({ heading = "h3" }: { heading?: "h2" | "h3" }) {
-  const Heading = heading;
+function ProjectList({ showDetails = false }: { showDetails?: boolean }) {
+  const Heading = showDetails ? "h2" : "h3";
 
   return (
-    <div className="featured-list">
-      {featuredProjects.map(({ name, artwork, stack, description }) => (
+    <div className={showDetails ? "featured-list detailed-list" : "featured-list"}>
+      {featuredProjects.map(({ name, artwork, stack, description, details }) => (
         <article className="project-card featured-card" key={name}>
           <ProjectThumbnail artwork={artwork} />
           <div className="project-copy">
             <Heading>{name}</Heading>
             <p>{description}</p>
             <p className="muted">{stack}</p>
+            {showDetails && (
+              <details className="project-details">
+                <summary><span className="details-closed">View details</span><span className="details-open">Hide details</span></summary>
+                <p>{details}</p>
+              </details>
+            )}
           </div>
         </article>
       ))}
@@ -149,7 +175,7 @@ function Resume() {
         <section>
           <h3>기본 정보</h3>
           <div className="resume-profile">
-            <div className="resume-photo" aria-hidden="true" />
+            <Image className="resume-photo" src={resumeAvatar} alt="똥머리를 하고 노트북을 든 개발자 캐릭터" loading="eager" unoptimized />
             <dl className="resume-details">
               <dt>이름</dt><dd>강태이 <span lang="en">Taei Kang</span></dd>
               <dt>학력</dt><dd>{education}</dd>
@@ -256,7 +282,7 @@ export default function Portfolio() {
         {page === "Projects" && (
           <section className="card-section">
             <h1>Projects</h1>
-            <ProjectList heading="h2" />
+            <ProjectList showDetails />
           </section>
         )}
         {page === "Resume" && <Resume />}
