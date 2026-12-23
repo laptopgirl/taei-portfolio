@@ -95,7 +95,7 @@ button { cursor: pointer; }
 }
 
 .english-name { color: var(--highlight); }
-.hero-copy p { margin-top: 20px; color: var(--muted); }
+.hero-copy p { margin-top: 20px; color: var(--muted); font-size: clamp(1.0625rem, 1.55vw, 1.25rem); }
 .hero-copy .hero-education { color: var(--foreground); font-weight: 600; }
 .hero-education + p { margin-top: 8px; }
 .hero-stack { display: block; width: clamp(100px, 28vw, 320px); height: auto; }
@@ -235,13 +235,9 @@ button { cursor: pointer; }
 }
 
 .resume-photo {
-  display: grid;
-  place-items: center;
   width: clamp(64px, 15vw, 108px);
   aspect-ratio: 3 / 4;
   border: 1px solid #aaa;
-  color: #555;
-  font-size: .8125rem;
 }
 
 .resume-details { display: grid; grid-template-columns: minmax(3rem, 22%) 1fr; margin: 0; }

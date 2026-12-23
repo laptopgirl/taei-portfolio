@@ -9,9 +9,9 @@ const email = "yuna1863@gmail.com";
 const github = "https://github.com/laptopgirl";
 const education = "한양대학교 정보시스템학과 3학년";
 const featuredProjects = [
-  { name: "개인 포트폴리오", artwork: "portfolio", stack: "Next.js · TypeScript · Vercel", description: "자기소개, 경험, 작업물을 정리하는 개인 웹사이트." },
+  { name: "학기 시간표 관리", artwork: "timetable", stack: "React · TypeScript", description: "수업 시간과 강의실을 등록하고, 겹치는 수업을 주간 시간표에서 확인하는 웹 앱." },
   { name: "스터디 플래너", artwork: "planner", stack: "React · TypeScript", description: "주간 공부 계획을 세우고, 끝낸 할 일을 체크하는 페이지." },
-  { name: "미니 포켓몬 도감", artwork: "dex", stack: "React · REST API", description: "이름으로 포켓몬을 검색하고 타입과 기본 정보를 보는 페이지." },
+  { name: "교내 공지 모아보기", artwork: "notices", stack: "Next.js · TypeScript", description: "학사 일정과 장학금 공지를 분류해서 보고, 관심 공지의 마감일을 확인하는 페이지." },
 ] as const;
 
 function StackArtwork() {
@@ -40,7 +40,7 @@ function StackArtwork() {
         </g>
       ))}
       <path d="m105 79 55-21 55 21-55 21Z" fill="none" stroke="#e2e2e2" strokeOpacity=".7" />
-      <text x="0" y="0" transform="matrix(1 -.38 1 .38 160 81)" textAnchor="middle" dominantBaseline="central" fill="#fff" fontFamily="ui-monospace, monospace" fontSize="24" fontWeight="700">
+      <text x="160" y="79" textAnchor="middle" dominantBaseline="central" fill="#fff" fontFamily="ui-monospace, monospace" fontSize="24" fontWeight="700">
         {"</>"}
       </text>
     </svg>
@@ -93,22 +93,24 @@ function ProjectThumbnail({ artwork }: { artwork: (typeof featuredProjects)[numb
       <svg viewBox="0 0 160 100" fill="none" stroke="#9c9c9c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="18" y="9" width="124" height="82" rx="7" fill="#171717" />
         <path d="M18 25h124M28 17h1m6 0h1m6 0h1" />
-        {artwork === "portfolio" && <>
-          <path d="M32 41h42m-42 9h30m-30 8h22" stroke="#e2e2e2" strokeWidth="2.5" />
-          <path d="m99 46 11-5 11 5-11 5zm0 6 11 5 11-5m-22 6 11 5 11-5" />
-          <path d="M32 73h96m-96 7h62" />
+        {artwork === "timetable" && <>
+          <rect x="32" y="34" width="96" height="46" rx="3" />
+          <path d="M32 45h96M32 57h96M32 69h96M47 34v46m20-46v46m20-46v46m20-46v46" strokeOpacity=".65" />
+          <rect x="50" y="48" width="14" height="18" rx="2" fill="#c8c8c8" />
+          <rect x="70" y="60" width="14" height="16" rx="2" fill="#666" />
+          <rect x="90" y="48" width="14" height="9" rx="2" fill="#a6a6a6" />
         </>}
         {artwork === "planner" && <>
           <rect x="31" y="36" width="48" height="42" rx="4" />
           <path d="M31 46h48m-40-13v6m32-6v6m-30 15h5m7 0h5m7 0h5m-29 9h5m7 0h5m7 0h5" />
           <path d="m88 43 3 3 5-6m-8 17 3 3 5-6m6-11h25m-25 14h19m-32 13h33" stroke="#e2e2e2" />
         </>}
-        {artwork === "dex" && <>
-          <rect x="31" y="34" width="98" height="12" rx="6" />
-          <circle cx="40" cy="39" r="2" /><path d="m42 41 2 2m7-3h34" />
-          {[47, 80, 113].map((x) => <g key={x}>
-            <rect x={x - 13} y="52" width="26" height="28" rx="3" />
-            <circle cx={x} cy="62" r="5" /><path d={`M${x - 5} 62h10 M${x - 6} 72h12`} />
+        {artwork === "notices" && <>
+          <rect x="32" y="34" width="23" height="7" rx="2" />
+          <rect x="60" y="34" width="23" height="7" rx="2" />
+          {[47, 60, 73].map((y) => <g key={y}>
+            <rect x="32" y={y} width="96" height="10" rx="2" />
+            <path d={`M39 ${y + 5}h39m28 0h15`} />
           </g>)}
         </>}
       </svg>
@@ -128,9 +130,6 @@ function ProjectList({ heading = "h3" }: { heading?: "h2" | "h3" }) {
             <Heading>{name}</Heading>
             <p>{description}</p>
             <p className="muted">{stack}</p>
-            {artwork === "portfolio" && (
-              <p><a href={github + "/taei-portfolio"} target="_blank" rel="noopener noreferrer">GitHub 저장소</a></p>
-            )}
           </div>
         </article>
       ))}
@@ -150,7 +149,7 @@ function Resume() {
         <section>
           <h3>기본 정보</h3>
           <div className="resume-profile">
-            <div className="resume-photo">증명사진</div>
+            <div className="resume-photo" aria-hidden="true" />
             <dl className="resume-details">
               <dt>이름</dt><dd>강태이 <span lang="en">Taei Kang</span></dd>
               <dt>학력</dt><dd>{education}</dd>
