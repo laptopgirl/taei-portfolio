@@ -175,7 +175,7 @@ function Resume() {
         <section>
           <h3>기본 정보</h3>
           <div className="resume-profile">
-            <Image className="resume-photo" src={resumeAvatar} alt="똥머리를 하고 노트북을 든 개발자 캐릭터" loading="eager" unoptimized />
+            <Image className="resume-photo" src={resumeAvatar} alt="똥머리를 하고 맥북 화면을 보는 개발자 캐릭터" loading="eager" unoptimized />
             <dl className="resume-details">
               <dt>이름</dt><dd>강태이 <span lang="en">Taei Kang</span></dd>
               <dt>학력</dt><dd>{education}</dd>

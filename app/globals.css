@@ -221,12 +221,13 @@ button { cursor: pointer; }
 .resume { max-width: 48rem; margin-inline: auto; }
 .resume-toolbar { margin-bottom: 24px; }
 .print-button {
-  min-height: 44px;
-  padding: 8px 16px;
+  min-height: 34px;
+  padding: 4px 10px;
   border: 1px solid #eee;
-  border-radius: 8px;
+  border-radius: 6px;
   background: #eee;
   color: #111;
+  font-size: .875rem;
   font-weight: 600;
 }
 
