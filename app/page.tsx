@@ -271,11 +271,22 @@ export default function Portfolio() {
         {page === "Experience" && (
           <section className="card-section">
             <h1>Experience</h1>
-            <p className="experience-intro">활동과 경험을 연도별로 정리하고 있습니다.</p>
             <ol className="timeline">
-              {["2025", "2026", "2027"].map((year) => (
-                <li key={year}><time dateTime={year}>{year}</time></li>
-              ))}
+              <li>
+                <span className="timeline-date"><time dateTime="2024">2024</time> · 1학기</span>
+                <div className="timeline-entries"><p>한양대학교 중어중문학과 입학</p></div>
+              </li>
+              <li>
+                <span className="timeline-date"><time dateTime="2026">2026</time> · 1학기</span>
+                <div className="timeline-entries"><p>한양대학교 정보시스템학과로 전과</p></div>
+              </li>
+              <li>
+                <span className="timeline-date"><time dateTime="2027">2027</time> · 1학기</span>
+                <div className="timeline-entries">
+                  <p>프로그래밍 동아리 FORIF SW부 임원진 <span className="muted">활동 예정</span></p>
+                  <p>정보시스템학과 학생회 개발부 국장 <span className="muted">활동 예정</span></p>
+                </div>
+              </li>
             </ol>
           </section>
         )}

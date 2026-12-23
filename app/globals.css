@@ -180,7 +180,6 @@ button { cursor: pointer; }
 .project-details .details-open, .project-details[open] .details-closed { display: none; }
 .project-details[open] .details-open { display: inline; }
 .project-details p { margin-top: 10px; color: var(--muted); }
-.experience-intro { margin-top: 14px; color: var(--muted); }
 
 .timeline {
   list-style: none;
@@ -190,16 +189,16 @@ button { cursor: pointer; }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 5rem 1fr;
+  grid-template-columns: minmax(0, var(--timeline-axis)) minmax(0, 1fr);
+  --timeline-axis: clamp(6.25rem, 14vw, 9rem);
   position: relative;
   min-height: clamp(86px, 11vw, 132px);
-  background: linear-gradient(var(--border), var(--border)) no-repeat right .8rem / calc(100% - 6.5rem) 1px;
 }
 
 .timeline li:not(:last-child)::before {
   content: "";
   position: absolute;
-  left: 5rem;
+  left: var(--timeline-axis);
   top: .8rem;
   bottom: -.8rem;
   border-left: 1px solid #767676;
@@ -208,7 +207,7 @@ button { cursor: pointer; }
 .timeline li::after {
   content: "";
   position: absolute;
-  left: calc(5rem - 5px);
+  left: calc(var(--timeline-axis) - 5px);
   top: calc(.8rem - 5px);
   width: 11px;
   height: 11px;
@@ -218,6 +217,9 @@ button { cursor: pointer; }
 }
 
 .timeline time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.timeline-date { font-size: .875rem; }
+.timeline-entries { display: grid; align-content: start; gap: 10px; padding: 0 0 28px clamp(13px, 3vw, 30px); }
+.timeline-entries .muted { display: inline-block; margin-inline-start: 6px; white-space: nowrap; }
 .resume { max-width: 48rem; margin-inline: auto; }
 .resume-toolbar { margin-bottom: 24px; }
 .print-button {
