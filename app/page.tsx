@@ -8,17 +8,11 @@ type Page = (typeof menu)[number];
 const email = "yuna1863@gmail.com";
 const github = "https://github.com/laptopgirl";
 const education = "한양대학교 정보시스템학과 3학년";
-const project = {
-  name: "개인 포트폴리오",
-  stack: "Next.js · TypeScript · Vercel",
-  description: "자기소개와 작업물을 담는 사이트",
-};
-
 const featuredProjects = [
-  { name: "개발 기록 블로그", mark: "dev.log", stack: "Next.js · Supabase", description: "개발하며 배운 내용을 Markdown으로 정리하고 발행하는 블로그." },
-  { name: "캠퍼스 스터디 플래너", mark: "study", stack: "React · TypeScript", description: "과목별 일정과 진행 상황을 한눈에 보는 학습 플래너." },
-  { name: "포켓몬 파티 메이커", mark: "party", stack: "Next.js · Tailwind CSS", description: "좋아하는 포켓몬을 골라 테마별 파티를 구성하는 웹 앱." },
-];
+  { name: "개인 포트폴리오", artwork: "portfolio", stack: "Next.js · TypeScript · Vercel", description: "자기소개, 경험, 작업물을 정리하는 개인 웹사이트." },
+  { name: "스터디 플래너", artwork: "planner", stack: "React · TypeScript", description: "주간 공부 계획을 세우고, 끝낸 할 일을 체크하는 페이지." },
+  { name: "미니 포켓몬 도감", artwork: "dex", stack: "React · REST API", description: "이름으로 포켓몬을 검색하고 타입과 기본 정보를 보는 페이지." },
+] as const;
 
 function StackArtwork() {
   return (
@@ -46,7 +40,9 @@ function StackArtwork() {
         </g>
       ))}
       <path d="m105 79 55-21 55 21-55 21Z" fill="none" stroke="#e2e2e2" strokeOpacity=".7" />
-      <path d="m140 79 10-4m20 8 10-4m-14-6-12 12" fill="none" stroke="#eee" strokeWidth="2" strokeLinecap="round" />
+      <text x="0" y="0" transform="matrix(1 -.38 1 .38 160 81)" textAnchor="middle" dominantBaseline="central" fill="#fff" fontFamily="ui-monospace, monospace" fontSize="24" fontWeight="700">
+        {"</>"}
+      </text>
     </svg>
   );
 }
@@ -91,21 +87,54 @@ const stack = [
   ] },
 ];
 
-function ProjectCard() {
+function ProjectThumbnail({ artwork }: { artwork: (typeof featuredProjects)[number]["artwork"] }) {
   return (
-    <article className="project-card full-project">
-      <div className="project-cover" aria-hidden="true">taei.</div>
-      <div className="project-copy">
-        <h2>{project.name}</h2>
-        <p>{project.description}</p>
-        <p><strong>내가 맡은 부분</strong> · 기획, Next.js 기본 세팅</p>
-        <p className="muted">{project.stack}</p>
-        <div className="project-links">
-          <span className="placeholder">[배포 링크]</span>
-          <a href={github + "/taei-portfolio"} target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
-        </div>
-      </div>
-    </article>
+    <div className="project-cover" aria-hidden="true">
+      <svg viewBox="0 0 160 100" fill="none" stroke="#9c9c9c" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="18" y="9" width="124" height="82" rx="7" fill="#171717" />
+        <path d="M18 25h124M28 17h1m6 0h1m6 0h1" />
+        {artwork === "portfolio" && <>
+          <path d="M32 41h42m-42 9h30m-30 8h22" stroke="#e2e2e2" strokeWidth="2.5" />
+          <path d="m99 46 11-5 11 5-11 5zm0 6 11 5 11-5m-22 6 11 5 11-5" />
+          <path d="M32 73h96m-96 7h62" />
+        </>}
+        {artwork === "planner" && <>
+          <rect x="31" y="36" width="48" height="42" rx="4" />
+          <path d="M31 46h48m-40-13v6m32-6v6m-30 15h5m7 0h5m7 0h5m-29 9h5m7 0h5m7 0h5" />
+          <path d="m88 43 3 3 5-6m-8 17 3 3 5-6m6-11h25m-25 14h19m-32 13h33" stroke="#e2e2e2" />
+        </>}
+        {artwork === "dex" && <>
+          <rect x="31" y="34" width="98" height="12" rx="6" />
+          <circle cx="40" cy="39" r="2" /><path d="m42 41 2 2m7-3h34" />
+          {[47, 80, 113].map((x) => <g key={x}>
+            <rect x={x - 13} y="52" width="26" height="28" rx="3" />
+            <circle cx={x} cy="62" r="5" /><path d={`M${x - 5} 62h10 M${x - 6} 72h12`} />
+          </g>)}
+        </>}
+      </svg>
+    </div>
+  );
+}
+
+function ProjectList({ heading = "h3" }: { heading?: "h2" | "h3" }) {
+  const Heading = heading;
+
+  return (
+    <div className="featured-list">
+      {featuredProjects.map(({ name, artwork, stack, description }) => (
+        <article className="project-card featured-card" key={name}>
+          <ProjectThumbnail artwork={artwork} />
+          <div className="project-copy">
+            <Heading>{name}</Heading>
+            <p>{description}</p>
+            <p className="muted">{stack}</p>
+            {artwork === "portfolio" && (
+              <p><a href={github + "/taei-portfolio"} target="_blank" rel="noopener noreferrer">GitHub 저장소</a></p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }
 
@@ -120,11 +149,14 @@ function Resume() {
         <h2>이력서</h2>
         <section>
           <h3>기본 정보</h3>
-          <dl className="resume-details">
-            <dt>이름</dt><dd>강태이 <span lang="en">Taei Kang</span></dd>
-            <dt>학력</dt><dd>{education}</dd>
-            <dt>이메일</dt><dd>{email}</dd>
-          </dl>
+          <div className="resume-profile">
+            <div className="resume-photo">증명사진</div>
+            <dl className="resume-details">
+              <dt>이름</dt><dd>강태이 <span lang="en">Taei Kang</span></dd>
+              <dt>학력</dt><dd>{education}</dd>
+              <dt>이메일</dt><dd>{email}</dd>
+            </dl>
+          </div>
         </section>
         {["경험", "프로젝트", "자격 사항"].map((title) => (
           <section className="resume-blank" key={title}><h3>{title}</h3></section>
@@ -194,18 +226,7 @@ export default function Portfolio() {
                   View all projects
                 </button>
               </div>
-              <div className="featured-list">
-                {featuredProjects.map(({ name, mark, stack, description }) => (
-                  <article className="project-card featured-card" key={name}>
-                    <div className="project-cover" aria-hidden="true">{mark}</div>
-                    <div className="project-copy">
-                      <h3>[예시] {name}</h3>
-                      <p>{description}</p>
-                      <p className="muted">{stack}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <ProjectList />
             </section>
             <section className="home-section contact" aria-labelledby="contact">
               <h2 id="contact">Contact</h2>
@@ -223,20 +244,21 @@ export default function Portfolio() {
           </>
         )}
         {page === "Experience" && (
-          <>
+          <section className="card-section">
             <h1>Experience</h1>
+            <p className="experience-intro">활동과 경험을 연도별로 정리하고 있습니다.</p>
             <ol className="timeline">
-              {["2024", "2025", "2026", "2027"].map((year) => (
+              {["2025", "2026", "2027"].map((year) => (
                 <li key={year}><time dateTime={year}>{year}</time></li>
               ))}
             </ol>
-          </>
+          </section>
         )}
         {page === "Projects" && (
-          <>
+          <section className="card-section">
             <h1>Projects</h1>
-            <ProjectCard />
-          </>
+            <ProjectList heading="h2" />
+          </section>
         )}
         {page === "Resume" && <Resume />}
       </main>

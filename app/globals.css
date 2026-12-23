@@ -156,20 +156,15 @@ button { cursor: pointer; }
 
 .project-cover {
   display: grid;
-  min-height: 90px;
+  min-height: 124px;
   place-items: center;
   padding: 12px;
   background: radial-gradient(ellipse at center, #333, #161616 70%);
-  font-size: 1.875rem;
-  font-weight: 750;
-  letter-spacing: -.06em;
 }
 
+.project-cover svg { width: min(100%, 160px); height: auto; }
 .project-copy { padding: 18px; }
-.full-project { margin-top: 20px; }
-.full-project .project-cover { min-height: 132px; border-bottom: 1px solid var(--border); }
-.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 12px; }
-.placeholder { border: 1px dashed var(--border); padding: 4px 8px; color: var(--muted); }
+.experience-intro { margin-top: 14px; color: var(--muted); }
 
 .timeline {
   list-style: none;
@@ -181,10 +176,10 @@ button { cursor: pointer; }
   display: grid;
   grid-template-columns: 5rem 1fr;
   position: relative;
-  min-height: 60px;
+  min-height: clamp(86px, 11vw, 132px);
+  background: linear-gradient(var(--border), var(--border)) no-repeat right .8rem / calc(100% - 6.5rem) 1px;
 }
 
-.timeline li:last-child { min-height: auto; }
 .timeline li:not(:last-child)::before {
   content: "";
   position: absolute;
@@ -231,7 +226,25 @@ button { cursor: pointer; }
 .resume-paper h2 { font-size: 1.75rem; letter-spacing: .12em; text-align: center; }
 .resume-paper section { margin-top: 28px; }
 .resume-paper h3 { padding-bottom: 8px; border-bottom: 1px solid #555; }
-.resume-details { display: grid; grid-template-columns: minmax(4rem, 22%) 1fr; margin: 0; }
+.resume-profile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 4vw, 28px);
+  padding-top: 12px;
+}
+
+.resume-photo {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 15vw, 108px);
+  aspect-ratio: 3 / 4;
+  border: 1px solid #aaa;
+  color: #555;
+  font-size: .8125rem;
+}
+
+.resume-details { display: grid; grid-template-columns: minmax(3rem, 22%) 1fr; margin: 0; }
 .resume-details dt, .resume-details dd { margin: 0; padding: 10px 8px; border-bottom: 1px solid #ddd; }
 .resume-details dt { font-weight: 600; }
 .resume-details dd span { margin-inline-start: 8px; color: #555; }
@@ -254,6 +267,7 @@ button { cursor: pointer; }
   .site-header nav { column-gap: 8px; }
   .site-header button { padding-inline: 5px; font-size: .875rem; }
   .hero { gap: 12px; }
+  .featured-card { grid-template-columns: 1fr; }
 }
 
 @page { size: A4; margin: 16mm; }
