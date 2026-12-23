@@ -147,7 +147,7 @@ function ProjectList({ showDetails = false }: { showDetails?: boolean }) {
         <article className="project-card featured-card" key={name}>
           <ProjectThumbnail artwork={artwork} />
           <div className="project-copy">
-            <Heading>{name}</Heading>
+            <Heading>[예시] {name}</Heading>
             <p>{description}</p>
             <p className="muted">{stack}</p>
             {showDetails && (
