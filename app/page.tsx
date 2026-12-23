@@ -10,6 +10,10 @@ type Page = (typeof menu)[number];
 const email = "yuna1863@gmail.com";
 const github = "https://github.com/laptopgirl";
 const education = "한양대학교 정보시스템학과 3학년";
+const plannedActivities = [
+  "프로그래밍 동아리 FORIF SW부 임원진",
+  "정보시스템학과 학생회 개발부 국장",
+];
 const featuredProjects = [
   {
     name: "학기 시간표 관리",
@@ -183,9 +187,36 @@ function Resume() {
             </dl>
           </div>
         </section>
-        {["경험", "프로젝트", "자격 사항"].map((title) => (
-          <section className="resume-blank" key={title}><h3>{title}</h3></section>
-        ))}
+        <section>
+          <h3>학력 사항</h3>
+          <ul className="resume-rows">
+            <li>정화여자고등학교 졸업</li>
+            <li>한양대학교 정보시스템학과 재학</li>
+            <li>제2전공 데이터사이언스전공</li>
+            <li>제3전공 컴퓨터소프트웨어학부</li>
+          </ul>
+        </section>
+        <section>
+          <h3>경험</h3>
+          <ul className="resume-rows">
+            {plannedActivities.map((activity) => (
+              <li key={activity}>
+                {activity} <span className="resume-note">2027 · 1학기 · 활동 예정</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section>
+          <h3>프로젝트</h3>
+          <ul className="resume-rows">
+            {featuredProjects.map(({ name, description }) => (
+              <li key={name}>
+                <strong>[예시] {name}</strong>
+                <p className="resume-note">{description}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </article>
     </div>
   );
@@ -283,8 +314,9 @@ export default function Portfolio() {
               <li>
                 <span className="timeline-date"><time dateTime="2027">2027</time> · 1학기</span>
                 <div className="timeline-entries">
-                  <p>프로그래밍 동아리 FORIF SW부 임원진 <span className="muted">활동 예정</span></p>
-                  <p>정보시스템학과 학생회 개발부 국장 <span className="muted">활동 예정</span></p>
+                  {plannedActivities.map((activity) => (
+                    <p key={activity}>{activity} <span className="muted">활동 예정</span></p>
+                  ))}
                 </div>
               </li>
             </ol>

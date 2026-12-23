@@ -266,7 +266,10 @@ button { cursor: pointer; }
 .resume-details dt, .resume-details dd { margin: 0; padding: 10px 8px; border-bottom: 1px solid #ddd; }
 .resume-details dt { font-weight: 600; }
 .resume-details dd span { margin-inline-start: 8px; color: #555; }
-.resume-blank { min-height: 96px; border-bottom: 1px solid #ddd; }
+.resume-rows { list-style: none; padding: 0; }
+.resume-rows li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+.resume-note { color: #555; font-size: .875rem; }
+span.resume-note { display: inline-block; margin-inline-start: 6px; }
 
 .contact { padding-bottom: clamp(36px, 6vw, 72px); text-align: center; }
 .contact-links {
